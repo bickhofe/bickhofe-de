@@ -7,6 +7,5 @@ const projekte = await getProjekte();
 const counts = countByCategory(projekte);
 ---
 <Base title="projekte">
-  <h1 class="visually-hidden">Projekte</h1>
-  <ProjectIndex projekte={projekte} all={projekte.length} counts={counts} />
+  <ProjectIndex projekte={projekte} all={projekte.length} counts={counts} headingLevel="h1" />
 </Base>

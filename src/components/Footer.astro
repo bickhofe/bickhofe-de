@@ -3,21 +3,30 @@ import { SITE } from '../config';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
-  <div class="container inner">
-    <p>© {year} {SITE.owner}</p>
-    <ul>
-      {SITE.social.map((s) => <li><a href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
-      <li><a href="/impressum/">impressum</a></li>
-      <li><a href="/datenschutz/">datenschutz</a></li>
-    </ul>
+  <div class="container">
+    <p class="label label-dot" data-reveal>Neues Projekt?</p>
+    <a class="big display" href={`mailto:${SITE.email}`} data-reveal style="--delay: 100ms">Lass uns <span class="accent">reden.</span></a>
+    <a class="mail" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+    <div class="bottom">
+      <p class="label">© {year} {SITE.owner} — Köln</p>
+      <ul>
+        {SITE.social.map((s) => <li><a class="label" href={s.href} rel="noopener" target="_blank">{s.label}</a></li>)}
+        <li><a class="label" href="/impressum/">impressum</a></li>
+        <li><a class="label" href="/datenschutz/">datenschutz</a></li>
+      </ul>
+    </div>
   </div>
 </footer>
 
 <style>
-  .site-footer { border-top: 1px solid var(--line); margin-top: 6rem; padding-block: 2rem; font-size: 0.9rem; color: var(--muted); }
-  .inner { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; }
-  p { margin: 0; }
+  .site-footer { margin-top: clamp(4rem, 10vw, 9rem); border-top: 1px solid var(--line); padding-top: clamp(4rem, 9vw, 8rem); }
+  .big { display: block; text-decoration: none; margin: 1.25rem 0 1.5rem; font-size: clamp(3rem, 11vw, 11rem); }
+  .big:hover .accent { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.08em; }
+  .mail { font-size: clamp(1.1rem, 2vw, 1.5rem); text-decoration: none; color: var(--muted); }
+  .mail:hover { color: var(--fg); }
+  .bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin-top: clamp(4rem, 8vw, 7rem); padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  .bottom p { margin: 0; }
   ul { display: flex; flex-wrap: wrap; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-  a { text-decoration: none; }
-  a:hover { color: var(--fg); }
+  ul a { text-decoration: none; }
+  ul a:hover { color: var(--fg); }
 </style>

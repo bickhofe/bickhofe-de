@@ -1,19 +1,30 @@
-/* Design-Tokens: hier zentral anpassen, wenn das neue Design steht. */
+/* Schriften lokal eingebunden (keine Verbindung zu Google) */
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/inter-tight';
+@import '@fontsource-variable/jetbrains-mono';
+
+/* Design-Tokens: hier zentral anpassen. */
 :root {
-  --bg: #ffffff;
-  --fg: #111111;
-  --muted: #6b6b6b;
-  --line: #e6e6e6;
-  --accent: #111111;
-  --card-bg: #f3f3f3;
+  --bg: #08090b;          /* dunkler Grund */
+  --fg: #ece3d6;          /* warmes Creme */
+  --muted: #a39b8f;
+  --dim: #6f6a63;
+  --line: rgba(236, 227, 214, 0.14);
+  --light-bg: #f4f1ec;    /* helle Abschnitte */
+  --light-fg: #121316;
+  --light-muted: #6e6c67;
+  --accent: #ff4d2e;      /* Akzentfarbe */
+  --card-bg: #15171a;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: var(--font-sans);
+  --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
 
-  --max: 1280px;
-  --gutter: clamp(1rem, 4vw, 3rem);
+  --max: 1680px;
+  --gutter: clamp(1.25rem, 3.4vw, 3rem);
+  --gap: clamp(1rem, 1.7vw, 1.5rem);
   --radius: 0px;
-  --gap: clamp(0.75rem, 2vw, 1.5rem);
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -23,23 +34,35 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 img, video, iframe { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
-h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; font-weight: 600; letter-spacing: -0.02em; }
-h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); margin: 0 0 1rem; }
-h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+::selection { background: var(--accent); color: #fff; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 0.92; letter-spacing: -0.03em; margin: 0; }
 
 .container { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+
+/* Große Display-Überschrift in Versalien */
+.display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.035em; font-size: clamp(3rem, 9vw, 9rem); }
+.display .accent, .accent { color: var(--accent); }
+
+/* Kleine Mono-Labels */
+.label { font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.5; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.label-dot::before { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-right: 0.7em; border-radius: 50%; background: var(--accent); vertical-align: 0.05em; }
+
+/* Helle Abschnitte */
+.section-light { background: var(--light-bg); color: var(--light-fg); --muted: var(--light-muted); --line: rgba(18, 19, 22, 0.14); }
+.section { padding-block: clamp(4rem, 10vw, 9rem); }
+
+.chip { display: inline-block; font-size: 0.8rem; padding: 0.2rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
 .muted { color: var(--muted); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
-.tags li { font-size: 0.8rem; padding: 0.15rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
-
-.prose { max-width: 70ch; }
-.prose img { width: 100%; margin-block: 2rem; }
-.media-full { max-width: none; }
+.prose { max-width: 68ch; }
+.prose h2 { font-size: 1.5rem; margin: 3rem 0 1rem; letter-spacing: -0.02em; line-height: 1.1; }
+.prose ul { padding-left: 1.2rem; }

@@ -1,36 +1,51 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProjectCard from './ProjectCard.astro';
-import { CATEGORIES } from '../config';
+import { CATEGORIES, categoryLabel } from '../config';
 
 interface Props {
   projekte: CollectionEntry<'projekte'>[];
   active?: string;
   all: number;
   counts: Record<string, number>;
+  headingLevel?: 'h1' | 'h2';
 }
-const { projekte, active, all, counts } = Astro.props;
-const count = (slug: string) => counts[slug] ?? 0;
+const { projekte, active, all, counts, headingLevel = 'h2' } = Astro.props;
+const H = headingLevel;
+const name = active ? categoryLabel(active) : 'projekte';
 ---
 <section id="projekte" class="container index">
-  <nav class="filter" data-reveal aria-label="Projekte filtern">
-    <a href="/projekte/" aria-current={!active ? 'page' : undefined}>alle <sup>{all}</sup></a>
-    {CATEGORIES.map((c) => (
-      <a href={`/projekte/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>
-        {c.label} <sup>{count(c.slug)}</sup>
-      </a>
-    ))}
-  </nav>
+  <div class="head">
+    <H class="display" data-reveal>{name}{" "}<span class="accent">({String(projekte.length).padStart(2, '0')})</span></H>
+    <nav class="filter" aria-label="Projekte filtern" data-reveal style="--delay: 120ms">
+      <a href="/projekte/" aria-current={!active ? 'page' : undefined}>alle <span>{all}</span></a>
+      {CATEGORIES.map((c) => (
+        <a href={`/projekte/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>
+          {c.label} <span>{counts[c.slug] ?? 0}</span>
+        </a>
+      ))}
+    </nav>
+  </div>
   <div class="grid">
-    {projekte.map((p, i) => <ProjectCard project={p} eager={i < 3} index={i} />)}
+    {projekte.map((p, i) => <ProjectCard project={p} eager={i < 2} index={i} number={i + 1} />)}
   </div>
 </section>
 
 <style>
-  .filter { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; padding-block: 1.25rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
-  .filter a { text-decoration: none; color: var(--muted); font-size: 1rem; padding-block: 0.25rem; }
-  .filter a:hover { color: var(--fg); }
-  .filter a[aria-current='page'] { color: var(--fg); font-weight: 600; box-shadow: inset 0 -2px 0 var(--fg); }
-  sup { font-size: 0.65em; color: var(--muted); font-weight: 400; margin-left: 0.1em; }
-  .grid { display: grid; gap: 3rem var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .head { padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem); }
+  .head .display { font-size: clamp(3rem, 10vw, 9.5rem); }
+  .filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+  .filter a { font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; text-decoration: none; color: var(--muted); padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; transition: color 0.2s, border-color 0.2s, background 0.2s; }
+  .filter a span { color: var(--dim); margin-left: 0.25em; }
+  .filter a:hover { color: var(--fg); border-color: var(--fg); }
+  .filter a[aria-current='page'] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+  .filter a[aria-current='page'] span { color: var(--bg); opacity: 0.6; }
+
+  /* Zweispaltiges Raster, rechte Spalte versetzt */
+  .grid { display: grid; grid-template-columns: 1fr; gap: clamp(3rem, 6vw, 5.5rem) var(--gap); }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+    .grid > :global(:nth-child(even)) { margin-top: var(--offset); margin-bottom: calc(-1 * var(--offset)); }
+    .grid { --offset: clamp(4rem, 10vw, 10rem); padding-bottom: var(--offset); }
+  }
 </style>

@@ -1,21 +1,82 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectIndex from '../components/ProjectIndex.astro';
+import Video from '../components/Video.astro';
 import { getProjekte, countByCategory } from '../lib/projekte';
+import { CATEGORIES, HERO_VIDEO } from '../config';
 
 const projekte = await getProjekte();
 const counts = countByCategory(projekte);
+
+const clients = 'Auvesy MDT, Transporeon, Arvato, Publicis Pixelpark, Nexum, CFP Brands, Digital Online Media, maanto, Super RTL, TBWA, Panorama3000, WDR mediagroup, Bizquit, Solinest Deutschland, Alpega, Digitas, The Greens EU Parliament, ZDF, Scarlito, WongDoody'.split(', ');
+const brands = 'Puma, DKMS, Deutsche Telekom, Vorwerk, Stihl, VW, Deutsches Museum Nürnberg, Chupa Chups, Lufthansa, RTL Television, Toggo, ZDF, MTV, WDR, Smint, EMI Music, Axe, Wella, Bitburger, Sennheiser, Blaupunkt, VIVA, Premiere, Visa, BMWi'.split(', ');
 ---
 <Base>
-  <section class="container intro">
-    <h1 data-reveal>Peter Bickhofe – Art Director &amp; Game Developer in Köln.</h1>
-    <p data-reveal style="--delay: 120ms">Grafik, Motion Design, Games, Web sowie VR- und AR-Erlebnisse für Marken, Agenturen und Institutionen. Von der Idee über das Design bis zum fertigen Code.</p>
+  <section class="hero">
+    <div class="container top">
+      <div class="left">
+        <p class="label label-dot" data-reveal>Art Director &amp; Game Developer</p>
+        <h1 class="display claim" data-reveal style="--delay: 80ms">Design<br />in motion<span class="accent">_</span></h1>
+        <p class="label" data-reveal style="--delay: 160ms">Köln — seit über 30 Jahren digital</p>
+      </div>
+      <nav class="disciplines" aria-label="Bereiche" data-reveal style="--delay: 240ms">
+        <p class="label"><span class="accent">×</span> Bereiche</p>
+        <ul>
+          {CATEGORIES.map((c) => <li><a href={`/projekte/${c.slug}/`}>{c.label}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+    <div class="container media" data-reveal style="--delay: 200ms">
+      <div class="frame" data-parallax="0.04">
+        <Video src={HERO_VIDEO} autoplay class="hero-video" />
+      </div>
+      <p class="label fig"><span>Fig. 01</span><span>Showreel — design in motion</span></p>
+    </div>
+    <div class="container intro">
+      <p data-reveal>Neben klassischen Grafikprojekten und Illustration entwickle ich Spiele, interaktive Prototypen sowie immersive VR- und AR-Erlebnisse. Meine Leidenschaft gilt der Verbindung von kreativem Design und moderner Technologie, von der ersten Skizze bis zum fertigen Code.</p>
+    </div>
   </section>
+
   <ProjectIndex projekte={projekte} all={projekte.length} counts={counts} />
+
+  <section class="section section-light clients">
+    <div class="container">
+      <p class="label" data-reveal>(Kunden &amp; Marken)</p>
+      <h2 class="display" data-reveal style="--delay: 80ms">Mit wem ich<br />gearbeitet habe</h2>
+      <div class="cols">
+        <div data-reveal>
+          <p class="label">Agenturen &amp; Kunden</p>
+          <ul>{clients.map((c) => <li>{c}</li>)}</ul>
+        </div>
+        <div data-reveal style="--delay: 120ms">
+          <p class="label">Marken</p>
+          <ul>{brands.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
-  .intro { padding-block: clamp(3rem, 9vw, 7rem) clamp(1.5rem, 4vw, 3rem); }
-  .intro h1 { font-size: clamp(1.9rem, 4.2vw, 3.25rem); max-width: 22ch; text-transform: none; font-weight: 600; letter-spacing: -0.025em; }
-  .intro p { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 52ch; margin: 0; }
+  .top { display: grid; gap: 3rem; padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
+  @media (min-width: 900px) { .top { grid-template-columns: 1fr auto; align-items: end; } }
+  .claim { font-size: clamp(3.4rem, 12vw, 12.5rem); margin: 1.25rem 0 1.5rem; }
+  .disciplines ul { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+  .disciplines a { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.6rem, 2.6vw, 2.4rem); line-height: 1.05; letter-spacing: -0.03em; text-decoration: none; color: var(--fg); transition: color 0.2s; }
+  .disciplines a:hover { color: var(--accent); }
+
+  .frame { overflow: hidden; aspect-ratio: 21 / 9; background: var(--card-bg); }
+  .frame :global(.hero-video) { width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .fig { display: flex; justify-content: space-between; margin-top: 0.8rem; color: var(--dim); }
+
+  .intro { padding-block: clamp(3rem, 7vw, 6rem) 0; }
+  .intro p { font-size: clamp(1.3rem, 2.4vw, 2.1rem); line-height: 1.3; letter-spacing: -0.01em; max-width: 34ch; margin: 0 0 0 auto; }
+
+  .clients { margin-top: clamp(4rem, 10vw, 8rem); }
+  .clients .display { font-size: clamp(2.8rem, 8vw, 7.5rem); margin: 1rem 0 clamp(2.5rem, 6vw, 5rem); }
+  .cols { display: grid; gap: 3rem; }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1fr 1fr; } }
+  .cols ul { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.2rem 0; }
+  .cols li { font-size: clamp(1.1rem, 1.6vw, 1.45rem); font-weight: 500; letter-spacing: -0.01em; }
+  .cols li:not(:last-child)::after { content: '/'; color: var(--accent); margin-inline: 0.5em; }
 </style>

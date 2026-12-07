@@ -15,6 +15,5 @@ const counts = countByCategory(alle);
 const projekte = alle.filter((p) => p.data.categories.includes(kategorie));
 ---
 <Base title={label}>
-  <h1 class="visually-hidden">Projekte: {label}</h1>
-  <ProjectIndex projekte={projekte} active={kategorie} all={alle.length} counts={counts} />
+  <ProjectIndex projekte={projekte} active={kategorie} all={alle.length} counts={counts} headingLevel="h1" />
 </Base>

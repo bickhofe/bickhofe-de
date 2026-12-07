@@ -4,12 +4,15 @@ const { frontmatter } = Astro.props;
 ---
 <Base title={frontmatter.title} description={frontmatter.description}>
   <article class="container page">
-    <h1>{frontmatter.title}_</h1>
-    <div class="prose"><slot /></div>
+    <h1 class="display" data-reveal>{frontmatter.title}<span class="accent">_</span></h1>
+    <div class="prose" data-reveal style="--delay: 120ms"><slot /></div>
   </article>
 </Base>
 
 <style>
-  .page { padding-top: clamp(2.5rem, 7vw, 5rem); }
-  .prose :global(h2) { font-size: 1.2rem; margin-top: 2.5rem; text-transform: none; letter-spacing: 0; }
+  .page { padding-top: clamp(3rem, 8vw, 6.5rem); }
+  .page .display { font-size: clamp(3rem, 10vw, 9rem); margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+  .prose { margin-left: auto; margin-right: 8%; font-size: 1.1rem; }
+  @media (max-width: 900px) { .prose { margin-right: 0; } }
+  .prose :global(a) { color: var(--accent); }
 </style>

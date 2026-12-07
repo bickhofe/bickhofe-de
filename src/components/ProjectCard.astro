@@ -3,36 +3,39 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { categoryLabel } from '../config';
 
-interface Props { project: CollectionEntry<'projekte'>; eager?: boolean; index?: number }
-const { project, eager = false, index = 0 } = Astro.props;
-const { title, subtitle, cover, categories } = project.data;
+interface Props { project: CollectionEntry<'projekte'>; eager?: boolean; index?: number; number?: number }
+const { project, eager = false, index = 0, number } = Astro.props;
+const { title, subtitle, cover, categories, tags } = project.data;
 ---
-<a class="card" href={`/${project.id}/`} data-reveal style={`--delay: ${(index % 3) * 90}ms`}>
+<a class="card" href={`/${project.id}/`} data-reveal style={`--delay: ${(index % 2) * 120}ms`}>
   <div class="thumb" data-parallax="0.05">
     {cover ? (
-      <Image src={cover} alt="" widths={[400, 700, 1000]} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" loading={eager ? 'eager' : 'lazy'} />
+      <Image src={cover} alt="" widths={[480, 800, 1200]} sizes="(min-width: 900px) 48vw, 100vw" loading={eager ? 'eager' : 'lazy'} />
     ) : (
       <span class="fallback" aria-hidden="true">{title}</span>
     )}
+    <span class="view label" aria-hidden="true">Projekt ansehen →</span>
   </div>
   <div class="meta">
     <h3>{title}</h3>
-    <span class="cat">{categories.map(categoryLabel).join(' · ')}</span>
+    {number !== undefined && <span class="label num">{String(number).padStart(2, '0')}</span>}
   </div>
-  <p>{subtitle}</p>
+  <p class="sub">{subtitle}</p>
+  <p class="label cats">{categories.map(categoryLabel).join(' / ')}{tags.length > 0 && <span class="tech"> — {tags.slice(0, 3).join(', ')}</span>}</p>
 </a>
 
 <style>
   .card { display: block; text-decoration: none; }
-  .thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--card-bg); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; }
-  .thumb::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-  .thumb { position: relative; }
-  .card:hover .thumb::after { opacity: 0.12; }
-  .fallback { display: grid; place-items: center; height: 100%; padding: 1.5rem; font-weight: 700; font-size: 1.5rem; text-align: center; color: var(--muted); }
-  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.9rem; }
-  h3 { font-size: 1.05rem; margin: 0; letter-spacing: -0.01em; }
-  .card:hover h3 { text-decoration: underline; text-underline-offset: 0.2em; }
-  .cat { flex-shrink: 0; font-size: 0.8rem; color: var(--muted); }
-  p { margin: 0.2rem 0 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+  .thumb { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--card-bg); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: filter 0.5s var(--ease); }
+  .card:hover .thumb img { filter: brightness(0.75); }
+  .view { position: absolute; left: 1.25rem; bottom: 1.1rem; color: #fff; opacity: 0; transform: translateY(8px); transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
+  .card:hover .view { opacity: 1; transform: none; }
+  .fallback { display: grid; place-items: center; height: 100%; padding: 2rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem); text-transform: uppercase; text-align: center; color: var(--dim); }
+  .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.25rem; }
+  h3 { font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1; letter-spacing: -0.03em; }
+  .num { flex-shrink: 0; }
+  .sub { margin: 0.6rem 0 0.4rem; color: var(--muted); font-size: 1rem; max-width: 46ch; }
+  .cats { margin: 0; color: var(--dim); }
+  .cats .tech { color: var(--dim); }
 </style>

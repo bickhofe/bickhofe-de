@@ -5,7 +5,7 @@ const isActive = (href: string) => path === href;
 ---
 <header class="site-header">
   <div class="container inner">
-    <a class="logo" href="/">bickhofe<span>.de</span></a>
+    <a class="logo" href="/">bickhofe<span class="accent">.</span>de</a>
     <nav aria-label="Hauptnavigation">
       <ul class="cats">
         {CATEGORIES.map((c) => {
@@ -15,27 +15,26 @@ const isActive = (href: string) => path === href;
       </ul>
       <ul class="meta">
         <li><a href="/about/" aria-current={isActive('/about/') ? 'page' : undefined}>about</a></li>
-        <li><a href={`mailto:${SITE.email}`}>kontakt</a></li>
+        <li><a class="cta" href={`mailto:${SITE.email}`}>kontakt</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
 <style>
-  .site-header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
-  .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; min-height: 4rem; }
-  .logo { font-weight: 700; font-size: 1.2rem; text-decoration: none; letter-spacing: -0.02em; }
-  .logo span { color: var(--muted); font-weight: 400; }
-  nav { display: flex; align-items: center; gap: 2rem; }
-  ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
-  .meta { padding-left: 2rem; border-left: 1px solid var(--line); }
-  nav a { text-decoration: none; color: var(--muted); white-space: nowrap; }
-  nav a:hover { color: var(--fg); }
-  nav a[aria-current='page'] { color: var(--fg); font-weight: 600; }
+  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+  .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; min-height: 4.25rem; }
+  .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.03em; text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 2.25rem; }
+  ul { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
+  nav a { font-size: 0.95rem; font-weight: 500; text-decoration: none; color: var(--muted); white-space: nowrap; transition: color 0.2s; }
+  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+  .cta { color: #fff !important; background: var(--accent); padding: 0.55rem 1.1rem; border-radius: 999px; transition: filter 0.2s; }
+  .cta:hover { filter: brightness(1.1); }
 
-  @media (max-width: 960px) {
-    .logo { padding-block: 0.9rem 0.4rem; }
-    nav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 0.75rem; gap: 1.5rem; scrollbar-width: none; }
-    .meta { padding-left: 1.5rem; }
+  @media (max-width: 1080px) {
+    .logo { padding-block: 0.9rem 0.3rem; }
+    nav { order: 3; width: 100%; overflow-x: auto; padding-block: 0.4rem 0.8rem; gap: 1.5rem; scrollbar-width: none; }
+    .cta { padding: 0.3rem 0.8rem; }
   }
 </style>

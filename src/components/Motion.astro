@@ -58,7 +58,8 @@
   .motion [data-reveal].is-visible { opacity: 1; transform: none; }
 
   [data-parallax] { overflow: hidden; }
-  .motion [data-parallax] > img {
+  .motion [data-parallax] > img,
+  .motion [data-parallax] > video {
     transform: translate3d(0, var(--py, 0%), 0) scale(var(--ps, 1));
     will-change: transform;
   }
