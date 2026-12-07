@@ -4,7 +4,7 @@ title: datenschutz
 description: Datenschutzerklärung von bickhofe.de
 ---
 
-<!-- TODO vor dem Livegang: Hosting-Anbieter in Abschnitt 3 eintragen (Cloudflare Pages oder Netlify) und Text rechtlich prüfen. -->
+<!-- TODO vor dem Livegang: ggf. Rechenzentrum/Provider des eigenen Servers nennen (Auftragsverarbeitung) und Text rechtlich prüfen. -->
 
 ## 1. Allgemeine Hinweise
 
@@ -19,7 +19,7 @@ E-Mail: [peter@bickhofe.de](mailto:peter@bickhofe.de)
 
 ## 3. Zugriffsdaten (Server-Logfiles)
 
-Beim Besuch meiner Website werden durch den Hosting-Anbieter automatisch folgende Daten erfasst:
+Die Website wird auf meinem eigenen Server betrieben. Beim Besuch werden vom Webserver automatisch folgende Daten erfasst:
 
 - IP-Adresse
 - Datum und Uhrzeit des Zugriffs

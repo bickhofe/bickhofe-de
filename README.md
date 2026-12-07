@@ -66,4 +66,4 @@ Die Videos sind zu groß fürs Repo (bis 231 MB). Bis der neue Speicherort fests
 
 ## Hosting
 
-Noch offen (Cloudflare Pages oder Netlify). Einstellungen für beide: Build-Befehl `npm run build`, Ausgabeordner `dist`.
+Eigener Server. `npm run build` erzeugt eine rein statische Seite in `dist/`; deren Inhalt auf den Webserver kopieren. Fehlerseite: `404.html`. Die Videos können später ebenfalls dort liegen (dann `VIDEO_BASE` in `src/config.ts` anpassen).

@@ -24,8 +24,8 @@ Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz: DE1598449
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
 Peter Bickhofe<br>
-Aachener Straße<br>
-50674 Köln
+Gladbacher Straße 50<br>
+50672 Köln
 
 ## Haftungsausschluss (Disclaimer)
 
