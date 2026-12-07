@@ -4,6 +4,7 @@ heading: "robotic flowers - interactive multi-touch projektion"
 subtitle: "Digitale Blumen – interaktiv, poetisch, faszinierend."
 date: 2025-05-21
 order: 25
+categories: ["installationen"]
 tags: ["radar touch", "projektion", "interactive", "multiuser"]
 cover: ./images/cover.webp
 videos:

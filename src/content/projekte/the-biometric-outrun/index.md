@@ -4,6 +4,7 @@ heading: "the biometric outrun - mobile game zum thema cctv"
 subtitle: "Im Auftrag von „The Greens im EU Parlament“"
 date: 2025-05-20
 order: 9
+categories: ["games"]
 tags: ["android", "iOS", "Unity", "C#"]
 cover: ./images/cover.webp
 ---

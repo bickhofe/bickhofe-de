@@ -4,6 +4,7 @@ heading: "maanto.com Relaunch"
 subtitle: "Relaunch der Website 2025"
 date: 2025-05-22
 order: 20
+categories: ["web"]
 tags: ["maanto.com", "relaunch", "elementor"]
 cover: ./images/ebene-1-10.webp
 ---

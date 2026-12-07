@@ -4,6 +4,7 @@ heading: "solinest.de relaunch"
 subtitle: "Launch der Website 2024"
 date: 2025-05-22
 order: 19
+categories: ["web"]
 tags: ["wordpress", "elementor", "relaunch", "solinest.de"]
 cover: ./images/ebene-0-1.webp
 ---

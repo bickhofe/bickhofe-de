@@ -4,6 +4,7 @@ heading: "david - virtual reality bullet hell shooter"
 subtitle: "Für Oculus Rift und Meta Quest"
 date: 2025-05-21
 order: 10
+categories: ["games", "vr-ar"]
 tags: ["Meta Quest Store", "VR", "Unity 3D", "C#"]
 cover: ./images/cover.webp
 videos:

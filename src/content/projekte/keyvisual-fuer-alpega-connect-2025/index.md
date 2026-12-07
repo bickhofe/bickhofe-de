@@ -4,6 +4,7 @@ heading: "keyvisual für alpega connecta 2025"
 subtitle: "Entwicklung des Keyvisuals"
 date: 2025-09-08
 order: 2
+categories: ["visuals"]
 tags: ["keyvisual", "after effects", "2D"]
 cover: ./images/cover.webp
 ---

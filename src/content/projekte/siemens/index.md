@@ -4,6 +4,7 @@ heading: "siemens sun"
 subtitle: "Jump and run für Messen und Events"
 date: 2025-05-22
 order: 29
+categories: ["games"]
 tags: ["phaser", "game", "javascript"]
 cover: ./images/ebene-1-16.webp
 ---

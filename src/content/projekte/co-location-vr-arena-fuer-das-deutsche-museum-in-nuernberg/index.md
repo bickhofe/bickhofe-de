@@ -4,6 +4,7 @@ heading: "co-location vr arena im deutschen museum, nürnberg"
 subtitle: "Vier VR-Spieler entdecken auf 100qm das Nürnberg der Zukunft"
 date: 2025-05-20
 order: 26
+categories: ["installationen", "vr-ar"]
 tags: ["Virtual reality", "Co-location", "Unity", "C#", "Oculus Quest"]
 cover: ./images/cover.webp
 youtube: ["GycjEp19qUM"]

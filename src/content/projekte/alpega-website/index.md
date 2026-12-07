@@ -4,6 +4,7 @@ heading: "alpega.com website design"
 subtitle: "Redesign der Website 2024"
 date: 2025-05-21
 order: 17
+categories: ["web"]
 tags: ["figma", "webdesign", "ui", "animation", "alpega.com"]
 cover: ./images/ebene-0.webp
 videos:

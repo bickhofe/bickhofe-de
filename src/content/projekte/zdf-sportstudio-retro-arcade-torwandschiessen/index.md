@@ -4,6 +4,7 @@ heading: "zdf sportstudio retro arcade"
 subtitle: "Arcade und Game Development zur EM 2024."
 date: 2025-05-19
 order: 23
+categories: ["installationen"]
 tags: ["Hardware", "Elektronik", "Unity", "C#"]
 cover: ./images/cover.webp
 ---

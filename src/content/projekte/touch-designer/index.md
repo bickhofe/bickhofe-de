@@ -4,6 +4,7 @@ heading: "digital mirror with touch designer"
 subtitle: "Realtime signal processing mit Webcam und Touch Designer"
 date: 2025-05-26
 order: 27
+categories: ["installationen"]
 tags: ["touch designer", "slit scan", "webcam", "realtime"]
 videos:
   - "https://bickhofe.de/wp-content/uploads/2025/05/PXL_20240916_141514135.mp4"

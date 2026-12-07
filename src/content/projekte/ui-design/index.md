@@ -4,6 +4,7 @@ heading: "user interface study"
 subtitle: "In-store user interface study"
 date: 2025-05-22
 order: 5
+categories: ["visuals"]
 tags: ["UI", "photoshop", "in-store"]
 cover: ./images/ebene-4-9.webp
 ---

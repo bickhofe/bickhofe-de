@@ -4,6 +4,7 @@ heading: "the beautiful mind app"
 subtitle: "App Design"
 date: 2025-05-22
 order: 6
+categories: ["visuals"]
 tags: ["app", "design"]
 cover: ./images/ebene-2-21.webp
 ---

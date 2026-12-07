@@ -4,6 +4,7 @@ heading: "digital out of home gaming"
 subtitle: "Das Handy als Gamecontroller"
 date: 2025-05-22
 order: 30
+categories: ["games", "installationen"]
 tags: ["dooh", "javascript", "multiplayer"]
 cover: ./images/ebene-5-6.webp
 ---

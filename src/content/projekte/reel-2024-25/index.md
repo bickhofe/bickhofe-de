@@ -4,6 +4,7 @@ heading: "motion 24/25"
 subtitle: "Watch now."
 date: 2025-05-22
 order: 8
+categories: ["motion"]
 tags: ["after effects", "blender", "touch designer", "AI"]
 videos:
   - "https://bickhofe.de/wp-content/uploads/2025/05/out-motion.mp4"

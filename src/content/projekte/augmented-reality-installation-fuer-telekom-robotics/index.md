@@ -4,6 +4,7 @@ heading: "augmented reality installation für telekom robotics"
 subtitle: "Networked Multiuser Hololens Experience"
 date: 2025-05-21
 order: 24
+categories: ["installationen", "vr-ar"]
 tags: ["C4D", "Unity 3D", "C#", "Co-location AR", "Hololens"]
 cover: ./images/cover.webp
 ---

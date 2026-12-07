@@ -4,6 +4,7 @@ heading: "not guilty! sweet revolution relaunch"
 subtitle: "Launch der Website 2024"
 date: 2025-05-22
 order: 21
+categories: ["web"]
 tags: ["notguilty-sweetrevolution.de"]
 cover: ./images/ebene-1-11.webp
 ---

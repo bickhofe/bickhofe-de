@@ -4,6 +4,7 @@ heading: "keyvisual für transformations event 2025"
 subtitle: "Entwicklung des Keyvisuals"
 date: 2025-05-21
 order: 7
+categories: ["visuals"]
 tags: ["keyvisual", "after effects", "2D"]
 cover: ./images/cover.webp
 videos:

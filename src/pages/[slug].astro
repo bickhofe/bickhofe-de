@@ -1,33 +1,43 @@
 ---
-import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { render, type CollectionEntry } from 'astro:content';
+import { getImage } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
 import YouTube from '../components/YouTube.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import { getImage } from 'astro:assets';
+import { getProjekte } from '../lib/projekte';
+import { categoryLabel } from '../config';
 
 export async function getStaticPaths() {
-  const projekte = (await getCollection('projekte', ({ data }) => !data.draft)).sort(
-    (a, b) => a.data.order - b.data.order,
-  );
+  const projekte = await getProjekte();
   return projekte.map((project, i) => ({
     params: { slug: project.id },
-    props: { project, next: projekte[(i + 1) % projekte.length] },
+    props: {
+      project,
+      prev: projekte[(i - 1 + projekte.length) % projekte.length],
+      next: projekte[(i + 1) % projekte.length],
+    },
   }));
 }
 
-interface Props { project: CollectionEntry<'projekte'>; next: CollectionEntry<'projekte'> }
-const { project, next } = Astro.props;
+type P = CollectionEntry<'projekte'>;
+interface Props { project: P; prev: P; next: P }
+const { project, prev, next } = Astro.props;
 const { Content } = await render(project);
 const d = project.data;
 const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpeg' })).src : undefined;
 ---
 <Base title={d.title} description={d.subtitle} image={og}>
   <article class="container project">
-    <header>
+    <header class="head">
       <h1>{d.heading ?? d.title}</h1>
       <p class="subtitle">{d.subtitle}</p>
-      {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+      <dl class="facts">
+        <div>
+          <dt>Bereich</dt>
+          <dd>{d.categories.map((c, i) => <>{i > 0 && ', '}<a href={`/projekte/${c}/`}>{categoryLabel(c)}</a></>)}</dd>
+        </div>
+        {d.tags.length > 0 && <div><dt>Technik</dt><dd>{d.tags.join(', ')}</dd></div>}
+      </dl>
     </header>
 
     {d.videos.length > 0 && (
@@ -35,31 +45,48 @@ const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpeg'
         {d.videos.map((v) => <Video src={v} />)}
       </div>
     )}
-
     {d.youtube.length > 0 && <div class="videos">{d.youtube.map((id) => <YouTube id={id} title={d.title} />)}</div>}
 
-    <div class="prose">
+    <div class="body">
       <Content />
     </div>
 
-    {d.codepen && (
-      <p><a href={d.codepen} target="_blank" rel="noopener">Live-Demo auf CodePen ansehen ↗</a></p>
-    )}
+    {d.codepen && <p class="body"><a href={d.codepen} target="_blank" rel="noopener">Live-Demo auf CodePen ansehen ↗</a></p>}
   </article>
 
-  <aside class="container next">
-    <p class="muted">nächstes projekt</p>
-    <div class="next-card"><ProjectCard project={next} /></div>
-  </aside>
+  <nav class="container pager" aria-label="Weitere Projekte">
+    <a href={`/${prev.id}/`} rel="prev"><small>← vorheriges projekt</small><span>{prev.data.title}</span></a>
+    <a href="/projekte/" class="all"><small>übersicht</small><span>alle projekte</span></a>
+    <a href={`/${next.id}/`} rel="next" class="right"><small>nächstes projekt →</small><span>{next.data.title}</span></a>
+  </nav>
 </Base>
 
 <style>
-  .project header { padding-block: clamp(2.5rem, 7vw, 5rem) 2rem; }
-  .subtitle { font-size: 1.25rem; color: var(--muted); margin: 0 0 1.25rem; }
-  .videos { display: grid; gap: var(--gap); margin-block: 2rem; }
-  .videos.multi { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
-  .prose { margin-inline: auto; }
-  .prose :global(p) { font-size: 1.15rem; }
-  .next { margin-top: 5rem; }
-  .next-card { max-width: 420px; }
+  .head { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem); }
+  .head h1 { font-size: clamp(2rem, 5vw, 3.5rem); max-width: 20ch; }
+  .subtitle { font-size: clamp(1.1rem, 1.8vw, 1.35rem); color: var(--muted); margin: 0 0 2rem; max-width: 50ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 1rem 4rem; margin: 0; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .facts dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.2rem; }
+  .facts dd { margin: 0; }
+  .facts a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  .facts a:hover { border-color: var(--fg); }
+
+  .videos { display: grid; gap: var(--gap); margin-bottom: var(--gap); }
+  .videos.multi { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .videos :global(video) { border-radius: 0; }
+
+  /* Bilder volle Inhaltsbreite, Text in lesbarer Spaltenbreite */
+  .body :global(p) { max-width: 65ch; font-size: 1.125rem; margin-block: 2rem; }
+  .body :global(p:has(img)) { max-width: none; margin-block: var(--gap); }
+  .body :global(img) { width: 100%; height: auto; }
+  .body :global(h2) { font-size: 1.4rem; max-width: 40ch; margin-top: 3rem; text-transform: none; }
+
+  .pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; margin-top: 6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .pager a { display: flex; flex-direction: column; gap: 0.2rem; text-decoration: none; }
+  .pager small { color: var(--muted); font-size: 0.8rem; }
+  .pager span { font-weight: 600; }
+  .pager a:hover span { text-decoration: underline; text-underline-offset: 0.2em; }
+  .pager .all { text-align: center; }
+  .pager .right { text-align: right; }
+  @media (max-width: 640px) { .pager { grid-template-columns: 1fr 1fr; } .pager .all { display: none; } }
 </style>

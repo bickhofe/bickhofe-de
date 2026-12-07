@@ -4,6 +4,7 @@ heading: "transporeon"
 subtitle: "Grafik und Visuals"
 date: 2025-05-22
 order: 3
+categories: ["visuals"]
 tags: ["keyvisual", "after effects", "2D"]
 cover: ./images/ebene-4-5.webp
 ---

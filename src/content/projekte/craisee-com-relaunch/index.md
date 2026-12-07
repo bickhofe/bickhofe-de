@@ -4,6 +4,7 @@ heading: "craisee.com launch"
 subtitle: "Launch der Website 2025"
 date: 2025-05-22
 order: 22
+categories: ["web"]
 tags: ["craisee.com"]
 cover: ./images/ebene-3-9.webp
 ---

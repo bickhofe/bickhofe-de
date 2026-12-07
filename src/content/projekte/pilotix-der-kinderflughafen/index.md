@@ -4,6 +4,7 @@ heading: "pilotix - der kinderflughafen"
 subtitle: "Infotainment für Kinder mit über 25 Spielen, Infos, Videos und Lerninhalten."
 date: 2025-05-22
 order: 14
+categories: ["games"]
 tags: ["phaser", "javascript", "edutainment"]
 cover: ./images/ebene-1-12.webp
 ---

@@ -4,6 +4,7 @@ heading: "virtual reality edutainment für dkms_"
 subtitle: "VR-Reise in die Blutbahn des Menschen"
 date: 2025-05-19
 order: 11
+categories: ["games", "vr-ar"]
 tags: ["Virtual reality", "Unity", "C#", "Oculus Quest"]
 cover: ./images/cover.webp
 youtube: ["z0KBMaUvRW4"]

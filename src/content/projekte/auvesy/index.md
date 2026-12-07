@@ -4,6 +4,7 @@ heading: "auvesy.com"
 subtitle: "Grafik und Visuals"
 date: 2025-05-22
 order: 4
+categories: ["visuals"]
 tags: ["design", "animation", "B2B"]
 cover: ./images/unbenannt-2.webp
 ---

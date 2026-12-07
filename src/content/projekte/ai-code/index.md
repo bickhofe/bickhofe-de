@@ -4,6 +4,7 @@ heading: "ai code"
 subtitle: "Generative Code-Experimente"
 date: 2025-06-04
 order: 31
+categories: ["visuals"]
 tags: ["firefly", "runway", "kling.ai", "chat gpt", "sora"]
 codepen: "https://codepen.io/Peter-Bickhofe/pen/LEVbzrY"
 ---

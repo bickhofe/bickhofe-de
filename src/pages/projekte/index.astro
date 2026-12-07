@@ -1,0 +1,12 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectIndex from '../../components/ProjectIndex.astro';
+import { getProjekte, countByCategory } from '../../lib/projekte';
+
+const projekte = await getProjekte();
+const counts = countByCategory(projekte);
+---
+<Base title="projekte">
+  <h1 class="visually-hidden">Projekte</h1>
+  <ProjectIndex projekte={projekte} all={projekte.length} counts={counts} />
+</Base>

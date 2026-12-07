@@ -4,6 +4,7 @@ heading: "scarlito.com relaunch"
 subtitle: "Relaunch der Website 2024"
 date: 2025-05-22
 order: 18
+categories: ["web"]
 tags: ["wordpress", "elementor", "relaunch", "scarlito.com"]
 cover: ./images/ebene-1-9.webp
 ---

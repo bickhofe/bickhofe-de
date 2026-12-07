@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectIndex from '../../components/ProjectIndex.astro';
+import { getProjekte, countByCategory } from '../../lib/projekte';
+import { CATEGORIES } from '../../config';
+
+export function getStaticPaths() {
+  return CATEGORIES.map((c) => ({ params: { kategorie: c.slug }, props: { label: c.label } }));
+}
+
+const { kategorie } = Astro.params;
+const { label } = Astro.props;
+const alle = await getProjekte();
+const counts = countByCategory(alle);
+const projekte = alle.filter((p) => p.data.categories.includes(kategorie));
+---
+<Base title={label}>
+  <h1 class="visually-hidden">Projekte: {label}</h1>
+  <ProjectIndex projekte={projekte} active={kategorie} all={alle.length} counts={counts} />
+</Base>

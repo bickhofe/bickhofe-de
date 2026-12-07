@@ -11,6 +11,18 @@ export const SITE = {
   ],
 };
 
+/** Kategorien wie in der Navigation der alten Seite. Reihenfolge = Reihenfolge im Menü. */
+export const CATEGORIES = [
+  { slug: 'visuals', label: 'visuals' },
+  { slug: 'motion', label: 'motion' },
+  { slug: 'games', label: 'games' },
+  { slug: 'web', label: 'web' },
+  { slug: 'installationen', label: 'installationen' },
+  { slug: 'vr-ar', label: 'vr / ar' },
+] as const;
+export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
+export const categoryLabel = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
+
 /**
  * Videos liegen (noch) nicht im Repo, weil sie zu groß sind (bis 231 MB).
  * Bis der neue Speicherort feststeht, zeigen die Projekte auf die alten WordPress-URLs.

@@ -4,6 +4,7 @@ heading: "ninja warrior ar"
 subtitle: "Ninja Warrior in AR für iOS und Android."
 date: 2025-05-22
 order: 15
+categories: ["games", "vr-ar"]
 tags: ["iOS", "android", "ar"]
 cover: ./images/ebene-1-13.webp
 youtube: ["dqmMUYWnLt0"]

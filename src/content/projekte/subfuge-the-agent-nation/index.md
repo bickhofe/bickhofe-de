@@ -4,6 +4,7 @@ heading: "subfuge - the agent nation"
 subtitle: "Location Based Multiplayer Game für iOS und Android."
 date: 2025-05-22
 order: 12
+categories: ["games"]
 tags: ["location based game", "ios", "android", "filmstiftung nrw"]
 cover: ./images/filmbg.webp
 ---

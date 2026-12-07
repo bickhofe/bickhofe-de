@@ -4,6 +4,7 @@ heading: "bbraun - hands clean"
 subtitle: "Serious Game zum professionellen Umgang mit Desinfektion."
 date: 2025-05-22
 order: 13
+categories: ["games"]
 tags: ["javascript", "html", "css", "phaser"]
 cover: ./images/gruppe-1-1.webp
 ---

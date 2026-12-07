@@ -1,37 +1,21 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
-import ProjectCard from '../components/ProjectCard.astro';
-import Video from '../components/Video.astro';
-import { HERO_VIDEO, SITE } from '../config';
+import ProjectIndex from '../components/ProjectIndex.astro';
+import { getProjekte, countByCategory } from '../lib/projekte';
 
-const projekte = (await getCollection('projekte', ({ data }) => !data.draft)).sort(
-  (a, b) => a.data.order - b.data.order || b.data.date.valueOf() - a.data.date.valueOf(),
-);
+const projekte = await getProjekte();
+const counts = countByCategory(projekte);
 ---
 <Base>
-  <section class="hero">
-    <Video src={HERO_VIDEO} autoplay class="hero-video" />
-    <div class="container intro">
-      <h1>{SITE.claim}</h1>
-      <p>Seit über drei Jahrzehnten bin ich als Art Director &amp; Game Developer im Bereich der digitalen Kreation tätig.</p>
-      <p>Neben klassischen Grafikprojekten und Illustration, habe ich im Laufe der Jahre zahlreiche Spiele, interaktive Prototypen sowie immersive VR- und AR-Erlebnisse entwickelt.</p>
-      <p>Meine Leidenschaft gilt der Verbindung von kreativem Design und modernster Technologie – stets mit dem Ziel, visuell fesselnde und interaktive Erlebnisse zu schaffen.</p>
-    </div>
+  <section class="container intro">
+    <h1>Peter Bickhofe – Art Director &amp; Game Developer in Köln.</h1>
+    <p>Grafik, Motion Design, Games, Web sowie VR- und AR-Erlebnisse für Marken, Agenturen und Institutionen. Von der Idee über das Design bis zum fertigen Code.</p>
   </section>
-
-  <section id="projekte" class="container">
-    <h2 class="visually-hidden">Projekte</h2>
-    <div class="grid">
-      {projekte.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
-    </div>
-  </section>
+  <ProjectIndex projekte={projekte} all={projekte.length} counts={counts} />
 </Base>
 
 <style>
-  .hero :global(.hero-video) { width: 100%; max-height: 70vh; object-fit: cover; border-radius: 0; }
-  .intro { padding-block: clamp(3rem, 8vw, 6rem); max-width: calc(70ch + 2 * var(--gutter)); margin-inline: 0; }
-  @media (min-width: 900px) { .intro { margin-inline: auto; max-width: var(--max); } .intro p { max-width: 62ch; } }
-  .intro p { font-size: 1.2rem; }
-  .grid { display: grid; gap: calc(var(--gap) * 2) var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+  .intro { padding-block: clamp(3rem, 9vw, 7rem) clamp(1.5rem, 4vw, 3rem); }
+  .intro h1 { font-size: clamp(1.9rem, 4.2vw, 3.25rem); max-width: 22ch; text-transform: none; font-weight: 600; letter-spacing: -0.025em; }
+  .intro p { font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: var(--muted); max-width: 52ch; margin: 0; }
 </style>

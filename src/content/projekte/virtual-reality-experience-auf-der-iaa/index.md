@@ -4,6 +4,7 @@ heading: "virtual reality experience auf der iaa"
 subtitle: "Autonomes Fahren in VR erleben"
 date: 2025-05-21
 order: 28
+categories: ["vr-ar"]
 tags: ["keyvisual", "after effects", "2D"]
 cover: ./images/cover.webp
 videos:

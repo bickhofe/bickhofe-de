@@ -4,6 +4,7 @@ heading: "ai gallery"
 subtitle: "AI is here to stay."
 date: 2025-05-26
 order: 1
+categories: ["visuals"]
 tags: ["firefly", "runway", "kling.ai", "chat gpt", "sora"]
 cover: ./images/chatgpt-image-28-mai-2025-00-39-05-1-675x1200.webp
 videos:
