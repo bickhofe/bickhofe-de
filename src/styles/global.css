@@ -1,14 +1,9 @@
-/* Schriften: Helvetica über die auf dem Gerät installierte Schrift (Mac/iOS haben sie,
-   Windows/Android nutzen Arial als Ersatz). Mit einer eigenen Webfont-Lizenz
-   (z. B. Helvetica Now oder Neue Haas Grotesk) die Dateien nach public/fonts/ legen
-   und unten bei @font-face eintragen, dann sieht es überall gleich aus.
-   Mono-Labels: JetBrains Mono, lokal eingebunden (keine Verbindung zu Google). */
+/* Schriften lokal eingebunden (keine Verbindung zu Google):
+   - Inter mit optischen Größen: große Überschriften nutzen automatisch den Schnitt "Inter Display",
+     Fließtext den normalen Text-Schnitt.
+   - JetBrains Mono für die kleinen Labels. */
+@import '@fontsource-variable/inter/opsz.css';
 @import '@fontsource-variable/jetbrains-mono';
-
-/* Platz für lizenzierte Webfont-Dateien:
-@font-face { font-family: 'Site Helvetica'; src: url('/fonts/helvetica-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Site Helvetica'; src: url('/fonts/helvetica-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
-*/
 
 /* Design-Tokens: hier zentral anpassen. */
 :root {
@@ -23,7 +18,7 @@
   --accent: #ff4d2e;      /* Akzentfarbe */
   --card-bg: #15171a;
 
-  --font-sans: 'Site Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-sans: 'Inter Variable', 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-display: var(--font-sans);
   --display-weight: 700;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
@@ -45,6 +40,7 @@ body {
   font-size: 1rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
 }
 img, video, iframe { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
