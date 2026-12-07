@@ -29,9 +29,9 @@ const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpeg'
 <Base title={d.title} description={d.subtitle} image={og}>
   <article class="container project">
     <header class="head">
-      <h1>{d.heading ?? d.title}</h1>
-      <p class="subtitle">{d.subtitle}</p>
-      <dl class="facts">
+      <h1 data-reveal>{d.heading ?? d.title}</h1>
+      <p class="subtitle" data-reveal style="--delay: 100ms">{d.subtitle}</p>
+      <dl class="facts" data-reveal style="--delay: 200ms">
         <div>
           <dt>Bereich</dt>
           <dd>{d.categories.map((c, i) => <>{i > 0 && ', '}<a href={`/projekte/${c}/`}>{categoryLabel(c)}</a></>)}</dd>
@@ -41,18 +41,26 @@ const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpeg'
     </header>
 
     {d.videos.length > 0 && (
-      <div class:list={['videos', { multi: d.videos.length > 1 }]}>
+      <div data-reveal style="--delay: 250ms" class:list={['videos', { multi: d.videos.length > 1 }]}>
         {d.videos.map((v) => <Video src={v} />)}
       </div>
     )}
     {d.youtube.length > 0 && <div class="videos">{d.youtube.map((id) => <YouTube id={id} title={d.title} />)}</div>}
 
-    <div class="body">
+    <div class="body" id="projekt-inhalt">
       <Content />
     </div>
 
     {d.codepen && <p class="body"><a href={d.codepen} target="_blank" rel="noopener">Live-Demo auf CodePen ansehen ↗</a></p>}
   </article>
+
+  <script is:inline>
+    // Bilder und Absätze im Projekttext: Fade-in, Bilder zusätzlich mit Parallax
+    document.querySelectorAll('#projekt-inhalt > *').forEach((el) => {
+      el.setAttribute('data-reveal', '');
+      if (el.querySelector(':scope > img')) el.setAttribute('data-parallax', '0.025');
+    });
+  </script>
 
   <nav class="container pager" aria-label="Weitere Projekte">
     <a href={`/${prev.id}/`} rel="prev"><small>← vorheriges projekt</small><span>{prev.data.title}</span></a>

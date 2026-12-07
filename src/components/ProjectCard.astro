@@ -3,12 +3,12 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { categoryLabel } from '../config';
 
-interface Props { project: CollectionEntry<'projekte'>; eager?: boolean }
-const { project, eager = false } = Astro.props;
+interface Props { project: CollectionEntry<'projekte'>; eager?: boolean; index?: number }
+const { project, eager = false, index = 0 } = Astro.props;
 const { title, subtitle, cover, categories } = project.data;
 ---
-<a class="card" href={`/${project.id}/`}>
-  <div class="thumb">
+<a class="card" href={`/${project.id}/`} data-reveal style={`--delay: ${(index % 3) * 90}ms`}>
+  <div class="thumb" data-parallax="0.05">
     {cover ? (
       <Image src={cover} alt="" widths={[400, 700, 1000]} sizes="(min-width: 1100px) 400px, (min-width: 700px) 50vw, 100vw" loading={eager ? 'eager' : 'lazy'} />
     ) : (
@@ -25,8 +25,10 @@ const { title, subtitle, cover, categories } = project.data;
 <style>
   .card { display: block; text-decoration: none; }
   .thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--card-bg); }
-  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: opacity 0.2s; }
-  .card:hover .thumb img { opacity: 0.85; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+  .thumb { position: relative; }
+  .card:hover .thumb::after { opacity: 0.12; }
   .fallback { display: grid; place-items: center; height: 100%; padding: 1.5rem; font-weight: 700; font-size: 1.5rem; text-align: center; color: var(--muted); }
   .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 0.9rem; }
   h3 { font-size: 1.05rem; margin: 0; letter-spacing: -0.01em; }

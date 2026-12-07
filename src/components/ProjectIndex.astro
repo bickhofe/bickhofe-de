@@ -13,7 +13,7 @@ const { projekte, active, all, counts } = Astro.props;
 const count = (slug: string) => counts[slug] ?? 0;
 ---
 <section id="projekte" class="container index">
-  <nav class="filter" aria-label="Projekte filtern">
+  <nav class="filter" data-reveal aria-label="Projekte filtern">
     <a href="/projekte/" aria-current={!active ? 'page' : undefined}>alle <sup>{all}</sup></a>
     {CATEGORIES.map((c) => (
       <a href={`/projekte/${c.slug}/`} aria-current={active === c.slug ? 'page' : undefined}>
@@ -22,7 +22,7 @@ const count = (slug: string) => counts[slug] ?? 0;
     ))}
   </nav>
   <div class="grid">
-    {projekte.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
+    {projekte.map((p, i) => <ProjectCard project={p} eager={i < 3} index={i} />)}
   </div>
 </section>
 
