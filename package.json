@@ -1,0 +1,20 @@
+{
+  "name": "bickhofe-de",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "import-media": "node scripts/import-media.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  }
+}

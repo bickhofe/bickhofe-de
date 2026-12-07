@@ -1,0 +1,31 @@
+---
+import { SITE } from '../config';
+const path = Astro.url.pathname;
+const nav = [
+  { href: '/#projekte', label: 'projekte' },
+  { href: '/about/', label: 'about' },
+  { href: `mailto:${SITE.email}`, label: 'kontakt' },
+];
+---
+<header class="site-header">
+  <div class="container inner">
+    <a class="logo" href="/" aria-current={path === '/' ? 'page' : undefined}>bickhofe<span>.de</span></a>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  .inner { display: flex; align-items: center; justify-content: space-between; height: 4rem; }
+  .logo { font-weight: 800; font-size: 1.25rem; text-decoration: none; letter-spacing: -0.02em; }
+  .logo span { color: var(--muted); font-weight: 400; }
+  ul { display: flex; gap: clamp(1rem, 3vw, 2rem); list-style: none; margin: 0; padding: 0; }
+  nav a { text-decoration: none; color: var(--muted); }
+  nav a:hover, nav a[aria-current='page'] { color: var(--fg); }
+</style>

@@ -1,0 +1,65 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import YouTube from '../components/YouTube.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getImage } from 'astro:assets';
+
+export async function getStaticPaths() {
+  const projekte = (await getCollection('projekte', ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return projekte.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: projekte[(i + 1) % projekte.length] },
+  }));
+}
+
+interface Props { project: CollectionEntry<'projekte'>; next: CollectionEntry<'projekte'> }
+const { project, next } = Astro.props;
+const { Content } = await render(project);
+const d = project.data;
+const og = d.cover ? (await getImage({ src: d.cover, width: 1200, format: 'jpeg' })).src : undefined;
+---
+<Base title={d.title} description={d.subtitle} image={og}>
+  <article class="container project">
+    <header>
+      <h1>{d.heading ?? d.title}</h1>
+      <p class="subtitle">{d.subtitle}</p>
+      {d.tags.length > 0 && <ul class="tags">{d.tags.map((t) => <li>{t}</li>)}</ul>}
+    </header>
+
+    {d.videos.length > 0 && (
+      <div class:list={['videos', { multi: d.videos.length > 1 }]}>
+        {d.videos.map((v) => <Video src={v} />)}
+      </div>
+    )}
+
+    {d.youtube.length > 0 && <div class="videos">{d.youtube.map((id) => <YouTube id={id} title={d.title} />)}</div>}
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {d.codepen && (
+      <p><a href={d.codepen} target="_blank" rel="noopener">Live-Demo auf CodePen ansehen ↗</a></p>
+    )}
+  </article>
+
+  <aside class="container next">
+    <p class="muted">nächstes projekt</p>
+    <div class="next-card"><ProjectCard project={next} /></div>
+  </aside>
+</Base>
+
+<style>
+  .project header { padding-block: clamp(2.5rem, 7vw, 5rem) 2rem; }
+  .subtitle { font-size: 1.25rem; color: var(--muted); margin: 0 0 1.25rem; }
+  .videos { display: grid; gap: var(--gap); margin-block: 2rem; }
+  .videos.multi { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  .prose { margin-inline: auto; }
+  .prose :global(p) { font-size: 1.15rem; }
+  .next { margin-top: 5rem; }
+  .next-card { max-width: 420px; }
+</style>

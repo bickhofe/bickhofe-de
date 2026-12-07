@@ -1,0 +1,22 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bilder vorhanden?
+        id: media
+        run: |
+          if ls src/content/projekte/*/images/*.webp >/dev/null 2>&1; then echo "ok=true" >> "$GITHUB_OUTPUT"; else echo "ok=false" >> "$GITHUB_OUTPUT"; echo "::notice::Noch keine Bilder importiert – Build wird übersprungen."; fi
+      - uses: actions/setup-node@v4
+        if: steps.media.outputs.ok == 'true'
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.media.outputs.ok == 'true'
+        run: npm ci && npm run build

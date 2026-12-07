@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props { project: CollectionEntry<'projekte'>; eager?: boolean }
+const { project, eager = false } = Astro.props;
+const { title, subtitle, cover } = project.data;
+---
+<a class="card" href={`/${project.id}/`}>
+  <div class="thumb">
+    {cover ? (
+      <Image src={cover} alt="" widths={[400, 700, 1000]} sizes="(min-width: 1000px) 33vw, (min-width: 640px) 50vw, 100vw" loading={eager ? 'eager' : 'lazy'} />
+    ) : (
+      <span class="fallback" aria-hidden="true">{title}</span>
+    )}
+  </div>
+  <h3>{title}</h3>
+  <p>{subtitle}</p>
+</a>
+
+<style>
+  .card { display: block; text-decoration: none; }
+  .thumb { aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); background: var(--card-bg); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .card:hover .thumb img { transform: scale(1.04); }
+  .fallback { display: grid; place-items: center; height: 100%; padding: 1.5rem; font-weight: 800; font-size: 1.6rem; text-align: center; color: var(--muted); }
+  h3 { font-size: 1.1rem; margin: 0.9rem 0 0.2rem; }
+  p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+</style>

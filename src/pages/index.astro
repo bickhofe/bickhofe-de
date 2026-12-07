@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Video from '../components/Video.astro';
+import { HERO_VIDEO, SITE } from '../config';
+
+const projekte = (await getCollection('projekte', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order || b.data.date.valueOf() - a.data.date.valueOf(),
+);
+---
+<Base>
+  <section class="hero">
+    <Video src={HERO_VIDEO} autoplay class="hero-video" />
+    <div class="container intro">
+      <h1>{SITE.claim}</h1>
+      <p>Seit über drei Jahrzehnten bin ich als Art Director &amp; Game Developer im Bereich der digitalen Kreation tätig.</p>
+      <p>Neben klassischen Grafikprojekten und Illustration, habe ich im Laufe der Jahre zahlreiche Spiele, interaktive Prototypen sowie immersive VR- und AR-Erlebnisse entwickelt.</p>
+      <p>Meine Leidenschaft gilt der Verbindung von kreativem Design und modernster Technologie – stets mit dem Ziel, visuell fesselnde und interaktive Erlebnisse zu schaffen.</p>
+    </div>
+  </section>
+
+  <section id="projekte" class="container">
+    <h2 class="visually-hidden">Projekte</h2>
+    <div class="grid">
+      {projekte.map((p, i) => <ProjectCard project={p} eager={i < 3} />)}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero :global(.hero-video) { width: 100%; max-height: 70vh; object-fit: cover; border-radius: 0; }
+  .intro { padding-block: clamp(3rem, 8vw, 6rem); max-width: calc(70ch + 2 * var(--gutter)); margin-inline: 0; }
+  @media (min-width: 900px) { .intro { margin-inline: auto; max-width: var(--max); } .intro p { max-width: 62ch; } }
+  .intro p { font-size: 1.2rem; }
+  .grid { display: grid; gap: calc(var(--gap) * 2) var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+</style>

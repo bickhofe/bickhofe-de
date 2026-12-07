@@ -1,0 +1,14 @@
+---
+import { videoUrl } from '../config';
+interface Props { src: string; autoplay?: boolean; class?: string }
+const { src, autoplay = false, class: cls } = Astro.props;
+---
+{autoplay ? (
+  <video class={cls} src={videoUrl(src)} autoplay muted loop playsinline preload="metadata"></video>
+) : (
+  <video class={cls} src={videoUrl(src)} controls playsinline preload="metadata"></video>
+)}
+
+<style>
+  video { width: 100%; border-radius: var(--radius); background: #000; }
+</style>

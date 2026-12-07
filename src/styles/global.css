@@ -1,0 +1,45 @@
+/* Design-Tokens: hier zentral anpassen, wenn das neue Design steht. */
+:root {
+  --bg: #ffffff;
+  --fg: #111111;
+  --muted: #6b6b6b;
+  --line: #e6e6e6;
+  --accent: #111111;
+  --card-bg: #f3f3f3;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-sans);
+
+  --max: 1280px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --radius: 6px;
+  --gap: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, video, iframe { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; text-transform: lowercase; }
+h1 { font-size: clamp(2.2rem, 6vw, 4.5rem); margin: 0 0 1rem; }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+
+.container { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.muted { color: var(--muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+.tags li { font-size: 0.8rem; padding: 0.15rem 0.6rem; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); }
+
+.prose { max-width: 70ch; }
+.prose img { width: 100%; border-radius: var(--radius); margin-block: 2rem; }
+.media-full { max-width: none; }

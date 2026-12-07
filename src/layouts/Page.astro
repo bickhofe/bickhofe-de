@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <article class="container page">
+    <h1>{frontmatter.title}_</h1>
+    <div class="prose"><slot /></div>
+  </article>
+</Base>
+
+<style>
+  .page { padding-top: clamp(2.5rem, 7vw, 5rem); }
+  .prose :global(h2) { font-size: 1.2rem; margin-top: 2.5rem; text-transform: none; letter-spacing: 0; }
+</style>
