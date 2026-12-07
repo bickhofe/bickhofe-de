@@ -31,7 +31,7 @@ const { title, subtitle, cover, categories, tags } = project.data;
   .card:hover .thumb img { filter: brightness(0.75); }
   .view { position: absolute; left: 1.25rem; bottom: 1.1rem; color: #fff; opacity: 0; transform: translateY(8px); transition: opacity 0.35s var(--ease), transform 0.35s var(--ease); }
   .card:hover .view { opacity: 1; transform: none; }
-  .fallback { display: grid; place-items: center; height: 100%; padding: 2rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(2rem, 4vw, 3.5rem); text-transform: uppercase; text-align: center; color: var(--dim); }
+  .fallback { display: grid; place-items: center; height: 100%; padding: 2rem; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(2rem, 4vw, 3.5rem); text-transform: uppercase; text-align: center; color: var(--dim); }
   .meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.25rem; }
   h3 { font-size: clamp(1.6rem, 2.6vw, 2.5rem); line-height: 1; letter-spacing: -0.03em; }
   .num { flex-shrink: 0; }

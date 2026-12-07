@@ -1,7 +1,14 @@
-/* Schriften lokal eingebunden (keine Verbindung zu Google) */
-@import '@fontsource-variable/bricolage-grotesque';
-@import '@fontsource-variable/inter-tight';
+/* Schriften: Helvetica über die auf dem Gerät installierte Schrift (Mac/iOS haben sie,
+   Windows/Android nutzen Arial als Ersatz). Mit einer eigenen Webfont-Lizenz
+   (z. B. Helvetica Now oder Neue Haas Grotesk) die Dateien nach public/fonts/ legen
+   und unten bei @font-face eintragen, dann sieht es überall gleich aus.
+   Mono-Labels: JetBrains Mono, lokal eingebunden (keine Verbindung zu Google). */
 @import '@fontsource-variable/jetbrains-mono';
+
+/* Platz für lizenzierte Webfont-Dateien:
+@font-face { font-family: 'Site Helvetica'; src: url('/fonts/helvetica-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Site Helvetica'; src: url('/fonts/helvetica-bold.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+*/
 
 /* Design-Tokens: hier zentral anpassen. */
 :root {
@@ -16,8 +23,9 @@
   --accent: #ff4d2e;      /* Akzentfarbe */
   --card-bg: #15171a;
 
-  --font-sans: 'Inter Tight Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-display: 'Bricolage Grotesque Variable', 'Arial Narrow', Arial, sans-serif;
+  --font-sans: 'Site Helvetica', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: var(--font-sans);
+  --display-weight: 700;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, Consolas, monospace;
 
   --max: 1680px;
@@ -42,12 +50,12 @@ img, video, iframe { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 ::selection { background: var(--accent); color: #fff; }
 
-h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 0.92; letter-spacing: -0.03em; margin: 0; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight); line-height: 0.95; letter-spacing: -0.035em; margin: 0; }
 
 .container { max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
 
 /* Große Display-Überschrift in Versalien */
-.display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; line-height: 0.86; letter-spacing: -0.035em; font-size: clamp(3rem, 9vw, 9rem); }
+.display { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: uppercase; line-height: 0.88; letter-spacing: -0.045em; font-size: clamp(3rem, 9vw, 9rem); }
 .display .accent, .accent { color: var(--accent); }
 
 /* Kleine Mono-Labels */

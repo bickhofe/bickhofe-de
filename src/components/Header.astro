@@ -24,7 +24,7 @@ const isActive = (href: string) => path === href;
 <style>
   .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
   .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; min-height: 4.25rem; }
-  .logo { font-family: var(--font-display); font-weight: 800; font-size: 1.45rem; letter-spacing: -0.03em; text-decoration: none; }
+  .logo { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.45rem; letter-spacing: -0.03em; text-decoration: none; }
   nav { display: flex; align-items: center; gap: 2.25rem; }
   ul { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
   nav a { font-size: 0.95rem; font-weight: 500; text-decoration: none; color: var(--muted); white-space: nowrap; transition: color 0.2s; }
