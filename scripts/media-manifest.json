@@ -454,5 +454,9 @@
  {
   "url": "https://bickhofe.de/wp-content/uploads/2025/05/Ebene-2-19.png",
   "dest": "src/content/projekte/dooh-gaming/images/ebene-2-19.webp"
+ },
+ {
+  "url": "https://bickhofe.de/wp-content/uploads/2022/11/logo.png",
+  "dest": "src/assets/logo-original.png"
  }
 ]

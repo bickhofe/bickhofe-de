@@ -24,6 +24,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/projekte
+          git add src/content/projekte src/assets
           git diff --cached --quiet || git commit -m "Projektbilder von bickhofe.de importiert"
           git push

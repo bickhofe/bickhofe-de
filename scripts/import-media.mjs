@@ -20,6 +20,7 @@ for (const { url, dest } of manifest) {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const buf = Buffer.from(await res.arrayBuffer());
     await mkdir(dirname(dest), { recursive: true });
+    if (dest.endsWith('.png')) { const { writeFile } = await import('node:fs/promises'); await writeFile(dest, buf); ok++; console.log('✓', dest); continue; }
     await sharp(buf).rotate().resize({ width: MAX_WIDTH, withoutEnlargement: true }).webp({ quality: 82 }).toFile(dest);
     ok++;
     console.log('✓', dest);
