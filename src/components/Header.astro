@@ -1,11 +1,12 @@
 ---
 import { SITE, CATEGORIES } from '../config';
+import Logo from './Logo.astro';
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href;
 ---
 <header class="site-header">
   <div class="container inner">
-    <a class="logo" href="/">bickhofe<span class="accent">.</span>de</a>
+    <a class="logo" href="/" aria-label="bickhofe.de – Startseite"><Logo class="mark" /></a>
     <nav aria-label="Hauptnavigation">
       <ul class="cats">
         {CATEGORIES.map((c) => {
@@ -24,7 +25,9 @@ const isActive = (href: string) => path === href;
 <style>
   .site-header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
   .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; min-height: 4.25rem; }
-  .logo { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 1.45rem; letter-spacing: -0.03em; text-decoration: none; }
+  .logo { display: flex; align-items: center; text-decoration: none; color: var(--fg); transition: color 0.2s; }
+  .logo:hover { color: var(--accent); }
+  .logo :global(.mark) { height: 2.4rem; width: auto; }
   nav { display: flex; align-items: center; gap: 2.25rem; }
   ul { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
   nav a { font-size: 0.95rem; font-weight: 500; text-decoration: none; color: var(--muted); white-space: nowrap; transition: color 0.2s; }
