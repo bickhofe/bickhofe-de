@@ -24,13 +24,13 @@ export type CategorySlug = (typeof CATEGORIES)[number]['slug'];
 export const categoryLabel = (slug: string) => CATEGORIES.find((c) => c.slug === slug)?.label ?? slug;
 
 /**
- * Videos liegen (noch) nicht im Repo, weil sie zu groß sind (bis 231 MB).
- * Bis der neue Speicherort feststeht, zeigen die Projekte auf die alten WordPress-URLs.
- * Später nur VIDEO_BASE setzen (z. B. 'https://media.bickhofe.de/'), dann werden alle
- * Video-URLs mit dem alten Präfix automatisch umgeschrieben.
+ * Videos liegen nicht im Repo, weil sie zu groß sind (bis 231 MB).
+ * Sie liegen auf dem Server im Ordner /videos/ mit derselben Struktur wie früher in
+ * wp-content/uploads, z. B. /videos/2025/05/out.mp4.
+ * In den Projekten stehen noch die alten URLs; videoUrl() schreibt sie auf VIDEO_BASE um.
  */
 const LEGACY_PREFIX = 'https://bickhofe.de/wp-content/uploads/';
-const VIDEO_BASE = LEGACY_PREFIX;
+const VIDEO_BASE = '/videos/';
 
 export function videoUrl(src: string): string {
   return src.startsWith(LEGACY_PREFIX) ? VIDEO_BASE + src.slice(LEGACY_PREFIX.length) : src;

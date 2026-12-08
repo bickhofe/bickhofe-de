@@ -62,7 +62,7 @@ Die Bilder der 31 Projekte stehen in `scripts/media-manifest.json`. Zwei Wege:
 
 ## Videos
 
-Die Videos sind zu groß fürs Repo (bis 231 MB). Bis der neue Speicherort feststeht, zeigen die Projekte auf die alten WordPress-URLs. Umstellen an einer Stelle: `VIDEO_BASE` in `src/config.ts`.
+Die Videos sind zu groß fürs Repo (bis 231 MB). Sie liegen auf dem Server unter `/videos/` in der alten WordPress-Struktur (`/videos/2025/05/…`). Einstellung: `VIDEO_BASE` in `src/config.ts`.
 
 ## Hosting
 
